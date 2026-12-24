@@ -17,6 +17,9 @@ const 汇聚订阅_UA = 'v2rayN/edge' + 'tunnel (https://github.com/' + 特征�
 ///////////////////////////////////////////////////////主程序入口///////////////////////////////////////////////
 export default {
 	async fetch(request, env, ctx) {
+		try { return await this._fetch(request, env, ctx); } catch (e) { return new Response('WORKER_ERR: ' + (e && e.stack || String(e)), { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } }); }
+	},
+	async _fetch(request, env, ctx) {
 		let 请求URL文本 = request.url.replace(/%5[Cc]/g, '').replace(/\\/g, '');
 		const 请求URL锚点索引 = 请求URL文本.indexOf('#');
 		const 请求URL主体部分 = 请求URL锚点索引 === -1 ? 请求URL文本 : 请求URL文本.slice(0, 请求URL锚点索引);
